@@ -1,0 +1,112 @@
+[
+  {
+    "id": "intv-1795842624252",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 28, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 28, 2026"
+  },
+  {
+    "id": "intv-1795840572641",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 28, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 28, 2026"
+  },
+  {
+    "id": "intv-1795837728291",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 28, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 28, 2026"
+  },
+  {
+    "id": "intv-1795791419035",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 27, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 27, 2026"
+  },
+  {
+    "id": "intv-1795790504787",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 27, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 27, 2026"
+  },
+  {
+    "id": "intv-1795790151804",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 27, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 27, 2026"
+  },
+  {
+    "id": "intv-1795788255886",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 27, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 27, 2026"
+  },
+  {
+    "id": "intv-1795763689541",
+    "student_id": "316061",
+    "advisor": "Prof. Test",
+    "action_type": "1-on-1 Mentoring",
+    "notes": "Test intervention check-in.",
+    "date": "Nov 27, 2026",
+    "status": "Resolved",
+    "resolved_at": "Nov 27, 2026"
+  },
+  {
+    "id": "intv-1795762213721",
+    "student_id": "11391",
+    "advisor": "Dr. Sarah Adams",
+    "action_type": "Academic Tutoring & LMS Check-in",
+    "notes": "Discussed early low clicks. Recommended tutoring center hours and weekly study schedule.",
+    "date": "2026-11-27 12:20",
+    "status": "Resolved",
+    "resolved_at": "2026-11-27 12:20"
+  },
+  {
+    "id": "intv-1795761836463",
+    "student_id": "11391",
+    "advisor": "Dr. Sarah Adams",
+    "action_type": "Academic Tutoring & LMS Check-in",
+    "notes": "Discussed early low clicks. Recommended tutoring center hours and weekly study schedule.",
+    "date": "2026-11-27 12:13",
+    "status": "Resolved",
+    "resolved_at": "2026-11-27 12:13"
+  },
+  {
+    "id": "intv-1795761642128",
+    "student_id": "11391",
+    "advisor": "Dr. Sarah Adams",
+    "action_type": "Academic Tutoring & LMS Check-in",
+    "notes": "Discussed early low clicks. Recommended tutoring center hours and weekly study schedule.",
+    "date": "2026-11-27 12:10",
+    "status": "Resolved",
+    "resolved_at": "2026-11-27 12:10"
+  }
+]

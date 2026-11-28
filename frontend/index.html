@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Academic Support &amp; Early Risk Detection</title>
+    <meta
+      name="description"
+      content="Student Academic Support & Early Risk Detection — a warm, daylight-first academic mentorship and cohort early-warning platform."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ==================== FACULTY LOGIN SCREEN ==================== -->
+    <div id="loginScreen" class="login-shell">
+      <header class="login-topbar">
+        <div class="login-topbar-inner">
+          <div class="login-brand-wrap">
+            <span class="brand-wordmark" style="cursor:default;">Student Academic Support</span>
+            <span class="login-brand-tag">BrightPath Campus Portal</span>
+          </div>
+          <span class="api-badge" title="Flask ML Backend Connection">
+            <span class="api-dot" id="loginApiDot"></span>
+            <span id="loginApiLabel">ML Live</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="login-main">
+        <div class="login-split-card">
+          <!-- Left Editorial Column -->
+          <div class="login-left">
+            <div class="stack-sm">
+              <p class="eyebrow">Faculty &amp; Advisor Access <span aria-hidden="true">&middot;</span> Academic Early-Warning Platform</p>
+              <h1 class="login-hero-title font-display">
+                Proactive student mentorship starts with early visibility
+              </h1>
+              <p class="body-muted">
+                Sign in to access the 6-slide cohort dashboard, interactive Random Forest risk
+                simulator, live VLE engagement trends, and faculty intervention tracking.
+              </p>
+            </div>
+
+            <figure class="slide-frame-figure aspect-16-10">
+              <img
+                src="assets/images/slide_faculty_team_1795674161818.jpg"
+                alt="University faculty mentoring team reviewing student progress together on campus"
+                class="slide-frame-img"
+              />
+              <figcaption class="slide-frame-caption">
+                Faculty advisors and department mentors align early outreach across cohorts before midterm exams.
+              </figcaption>
+            </figure>
+
+            <div class="proof-strip">
+              <div>
+                <p class="proof-val font-mono-tabular">32,593</p>
+                <p class="proof-label">Course enrollments</p>
+              </div>
+              <div>
+                <p class="proof-val proof-emerald font-mono-tabular">98.9%</p>
+                <p class="proof-label">Top-10% ML precision</p>
+              </div>
+              <div>
+                <p class="proof-val font-mono-tabular">0.803</p>
+                <p class="proof-label">Random Forest AUC</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sign-In Form Column -->
+          <div class="login-right warm-inset-box-lg">
+            <div class="stack-xs" style="border-bottom:1px solid var(--border-stone); padding-bottom:16px;">
+              <p class="eyebrow">Authorized Campus Access</p>
+              <h2 class="card-title-display font-display" style="font-size:1.5rem;">Faculty &amp; Advisor Sign In</h2>
+              <p class="card-sub">Select your institutional role and enter your BrightPath Campus credentials.</p>
+            </div>
+
+            <div class="stack-xs">
+              <span class="field-label">Institutional Role</span>
+              <div class="pill-switcher" id="loginRolePills">
+                <button type="button" class="pill-btn active" data-role="Faculty Advisor" onclick="selectLoginRole('Faculty Advisor', 'advisor@brightpath.edu', 'brightpath2026')">Faculty Advisor</button>
+                <button type="button" class="pill-btn" data-role="Academic Mentor" onclick="selectLoginRole('Academic Mentor', 'faculty@brightpath.edu', 'faculty2026')">Academic Mentor</button>
+                <button type="button" class="pill-btn" data-role="Department Head" onclick="selectLoginRole('Department Head', 'head@brightpath.edu', 'campus2026')">Dept. Head</button>
+              </div>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="stack-md" novalidate>
+              <label class="field-label">
+                Institutional Email
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="field-input"
+                  placeholder="advisor@brightpath.edu"
+                  autocomplete="username"
+                  required
+                />
+              </label>
+
+              <label class="field-label">
+                Password
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    class="field-input"
+                    style="margin-top:0; padding-right:42px;"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    id="togglePwBtn"
+                    onclick="togglePasswordVisibility()"
+                    aria-label="Show or hide password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </label>
+
+              <div class="login-options-row">
+                <label class="remember-check">
+                  <input type="checkbox" id="loginRemember" checked />
+                  <span>Keep session active for presentation</span>
+                </label>
+              </div>
+
+              <div id="loginErrorMsg" class="login-error-banner" role="alert" style="display: none;"></div>
+
+              <button type="submit" id="loginSubmitBtn" class="btn-primary btn-lg-pad" style="width:100%;">
+                Sign In to Dashboard
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+
+            <!-- Demo Quick-Fill Box for PPT Presentation -->
+            <div class="demo-creds-box">
+              <div class="demo-creds-head">
+                <span style="font-weight:600; color:var(--emerald);">Presentation Demo Accounts</span>
+                <button type="button" class="link-emerald" onclick="fillDemoCredentials()">Auto-Fill Advisor &rarr;</button>
+              </div>
+              <div class="demo-creds-list font-mono-tabular">
+                <div><span>Advisor:</span> advisor@brightpath.edu / brightpath2026</div>
+                <div><span>Mentor:</span> faculty@brightpath.edu / faculty2026</div>
+                <div><span>Head:</span> head@brightpath.edu / campus2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="app-shell" id="appShell" style="display: none;">
+      <!-- STICKY HEADER -->
+      <header class="site-header">
+        <div class="header-inner">
+          <button type="button" class="brand-wordmark" onclick="selectSlide(0)">
+            Student Academic Support
+          </button>
+
+          <nav aria-label="Slide sections" class="header-nav" id="headerNav">
+            <!-- Populated by JS -->
+          </nav>
+
+          <div class="header-actions">
+            <span class="api-badge" id="apiStatusBadge" title="Flask ML Backend Connection">
+              <span class="api-dot" id="apiStatusDot"></span>
+              <span id="apiStatusLabel">ML Live</span>
+            </span>
+            <span class="user-session-pill" id="userSessionPill"></span>
+            <button type="button" class="btn-primary btn-sm-pad" onclick="jumpToCohortAndAssess()">
+              Assess Student
+            </button>
+            <button type="button" id="logoutBtn" class="btn-outline-xs" onclick="handleLogout()" title="Return to Login Page">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- SLIDE TABS & PREV/NEXT BAR -->
+        <section aria-label="Slide Navigation" class="slide-nav-bar">
+          <div role="tablist" aria-label="Slides side by side" class="slide-tabs" id="slideTabs">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="slide-controls-mini">
+            <span class="slide-counter font-mono-tabular" id="slideCounter">Slide 01 / 06</span>
+            <div class="mini-btn-group">
+              <button type="button" id="topPrevBtn" class="btn-outline-xs" onclick="prevSlide()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                Prev
+              </button>
+              <button type="button" id="topNextBtn" class="btn-primary-xs" onclick="nextSlide()">
+                Next
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SINGLE EXPANDED ACTIVE SLIDE VIEWPORT -->
+        <div class="slide-viewport" id="slideViewport">
+          <!-- ==================== SLIDE 01: OVERVIEW ==================== -->
+          <div class="slide-panel active" id="slide-0" data-slide="0">
+            <section aria-labelledby="slide-1-heading" class="slide-stack">
+              <!-- Editorial Warm Hero Split -->
+              <div class="hero-card">
+                <div class="hero-left">
+                  <div class="hero-copy">
+                    <p class="eyebrow">Slide 01 of 06 <span aria-hidden="true">&middot;</span> Campus Academic Mentorship</p>
+                    <h1 id="slide-1-heading" class="hero-title font-display">
+                      Student Academic Support &amp; Early Risk Detection
+                    </h1>
+                    <p class="hero-desc">
+                      A warm, daylight workspace that turns early VLE portal engagement, coursework
+                      pacing, and attendance patterns into clear faculty mentoring priorities—so every
+                      student receives timely encouragement before midterm grades slip.
+                    </p>
+                  </div>
+
+                  <div class="hero-bottom">
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn-primary btn-lg-pad" onclick="selectSlide(1)">
+                        Explore Slide 02: Early Signals
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      </button>
+                      <button type="button" class="btn-outline btn-lg-pad" id="heroCohortBtn" onclick="selectSlide(2)">
+                        Open Student Cohort (32,593)
+                      </button>
+                    </div>
+
+                    <!-- Editorial Proof Strip -->
+                    <div class="proof-strip">
+                      <div>
+                        <p class="proof-val font-mono-tabular" id="statUniqueStudents">28,785</p>
+                        <p class="proof-label">Students monitored</p>
+                      </div>
+                      <div>
+                        <p class="proof-val proof-emerald font-mono-tabular" id="statLeadTime">98.9%</p>
+                        <p class="proof-label">Top-10% ML precision</p>
+                      </div>
+                      <div>
+                        <p class="proof-val font-mono-tabular" id="statAvgEngagement">12.8 d</p>
+                        <p class="proof-label">Avg early active days</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-right">
+                  <figure class="slide-frame-figure hero-img-aspect">
+                    <img
+                      src="assets/images/attractive_hero_campus_mentorship_1795675327305.jpg"
+                      alt="Professor mentoring three smiling students on a sunlit campus terrace overlooking green lawns"
+                      class="slide-frame-img"
+                    />
+                    <figcaption class="slide-frame-caption">
+                      Morning terrace mentoring: faculty advisors review weekly study goals directly with student cohorts.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- Airy Lower Editorial Band: Live Risk Ring + Priority Mentoring Queue -->
+              <div class="overview-lower-grid">
+                <div class="surface-card col-span-5">
+                  <div class="card-head-divider">
+                    <h2 class="card-title-display font-display">Cohort Support Overview</h2>
+                    <p class="card-sub">Live Random Forest balance across mentoring priority tiers</p>
+                  </div>
+                  <div id="overviewDonutContainer" class="donut-wrapper">
+                    <!-- Rendered dynamically via SVG -->
+                  </div>
+                </div>
+
+                <div class="surface-card col-span-7">
+                  <div class="card-head-flex">
+                    <div>
+                      <h2 class="card-title-display font-display">Students Scheduled for Check-In</h2>
+                      <p class="card-sub" id="queueSubtitle">Loading high-priority and watchlist advising queue...</p>
+                    </div>
+                    <button type="button" class="link-emerald" onclick="selectSlide(2)">
+                      Inspect full cohort &rarr;
+                    </button>
+                  </div>
+
+                  <div class="queue-list" id="priorityQueueList">
+                    <!-- Populated from live /api/stats priority_queue -->
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== SLIDE 02: SIGNALS & ML SIMULATOR ==================== -->
+          <div class="slide-panel" id="slide-1" data-slide="1">
+            <section aria-labelledby="slide-2-heading" class="slide-stack">
+              <div class="surface-card-lg grid-12-asym">
+                <div class="col-span-5 flex-col-between gap-5">
+                  <div class="stack-sm">
+                    <p class="eyebrow">Slide 02 of 06 <span aria-hidden="true">&middot;</span> Early Signal Model &amp; Trends</p>
+                    <h2 id="slide-2-heading" class="section-h2 font-display">
+                      Everyday study rhythms show warning signs weeks before exams
+                    </h2>
+                    <p class="body-muted">
+                      Instead of waiting for final grades, Student Academic Support tracks early VLE
+                      active days, resource clicks, credit load, and prior attempts across the cohort.
+                      Hover over the trajectory chart or toggle series to inspect patterns.
+                    </p>
+                  </div>
+
+                  <figure class="slide-frame-figure aspect-4-3">
+                    <img
+                      src="assets/images/attractive_library_study_duo_1795675327099.jpg"
+                      alt="Smiling teacher explaining a progress chart on a tablet to a student in a bright library"
+                      class="slide-frame-img"
+                    />
+                    <figcaption class="slide-frame-caption">
+                      Library mentoring check-ins use live attendance and portal charts to guide supportive conversations.
+                    </figcaption>
+                  </figure>
+                </div>
+
+                <div class="col-span-7 warm-inset-box flex-col-between">
+                  <div id="signalsChartContainer">
+                    <!-- Interactive SVG trajectory chart from /api/analytics -->
+                  </div>
+
+                  <div class="three-col-callouts">
+                    <div>
+                      <p class="callout-label">Critical Drop Window</p>
+                      <p class="callout-val font-mono-tabular">0–7 Days</p>
+                      <p class="callout-desc">Under 7 active days yields 75%+ withdrawal risk</p>
+                    </div>
+                    <div>
+                      <p class="callout-label">Recovery Inflection</p>
+                      <p class="callout-val callout-emerald font-mono-tabular">13+ Days</p>
+                      <p class="callout-desc">Consistent early logins lift retention above 74%</p>
+                    </div>
+                    <div>
+                      <p class="callout-label">Random Forest Engine</p>
+                      <p class="callout-val font-mono-tabular">0.803 AUC</p>
+                      <p class="callout-desc">Live Scikit-learn inference across 13 student features</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Risk Simulator + Dynamic Factor Contribution Graph -->
+              <div class="surface-card-lg">
+                <div class="sim-header">
+                  <div>
+                    <h3 class="card-title-display font-display">Interactive Early-Warning ML Risk Simulator</h3>
+                    <p class="card-sub">
+                      Adjust any parameter below to query the live Random Forest model and inspect factor contributions
+                    </p>
+                  </div>
+                  <div class="pill-switcher">
+                    <button type="button" class="pill-btn" onclick="applySimulatorPreset('healthy')">On Track Preset</button>
+                    <button type="button" class="pill-btn active" onclick="applySimulatorPreset('watchlist')">Watchlist Preset</button>
+                    <button type="button" class="pill-btn" onclick="applySimulatorPreset('high')">High Priority Preset</button>
+                  </div>
+                </div>
+
+                <div class="sim-body-grid">
+                  <div class="sim-sliders-col">
+                    <label class="slider-box">
+                      <div class="slider-head">
+                        <span>Early Active Days (VLE)</span>
+                        <span class="font-mono-tabular slider-val" id="simDaysVal">10 days</span>
+                      </div>
+                      <input type="range" id="simDays" min="0" max="45" value="10" oninput="onSimulatorInput()" />
+                      <div class="slider-ticks"><span>0 days</span><span>Target: 15+</span><span>45 days</span></div>
+                    </label>
+
+                    <label class="slider-box">
+                      <div class="slider-head">
+                        <span>Early Total VLE Clicks</span>
+                        <span class="font-mono-tabular slider-val" id="simClicksVal">180 clicks</span>
+                      </div>
+                      <input type="range" id="simClicks" min="0" max="1000" step="10" value="180" oninput="onSimulatorInput()" />
+                      <div class="slider-ticks"><span>0</span><span>Healthy: 350+</span><span>1000</span></div>
+                    </label>
+
+                    <label class="slider-box">
+                      <div class="slider-head">
+                        <span>Previous Attempts</span>
+                        <span class="font-mono-tabular slider-val" id="simAttemptsVal">1 attempt</span>
+                      </div>
+                      <input type="range" id="simAttempts" min="0" max="5" value="1" oninput="onSimulatorInput()" />
+                      <div class="slider-ticks"><span>0 prior</span><span>2 prior</span><span>5 prior</span></div>
+                    </label>
+
+                    <label class="slider-box">
+                      <div class="slider-head">
+                        <span>Studied Credits &amp; Module</span>
+                        <span class="font-mono-tabular slider-val" id="simCreditsVal">90 cr</span>
+                      </div>
+                      <input type="range" id="simCredits" min="30" max="240" step="30" value="90" oninput="onSimulatorInput()" />
+                      <div class="sim-inline-selects">
+                        <select id="simModule" onchange="onSimulatorInput()" aria-label="Course Module">
+                          <option value="AAA">Module AAA</option>
+                          <option value="BBB" selected>Module BBB</option>
+                          <option value="CCC">Module CCC</option>
+                          <option value="DDD">Module DDD</option>
+                          <option value="EEE">Module EEE</option>
+                          <option value="FFF">Module FFF</option>
+                          <option value="GGG">Module GGG</option>
+                        </select>
+                        <select id="simEducation" onchange="onSimulatorInput()" aria-label="Highest Education">
+                          <option value="Lower Than A Level" selected>Lower Than A Level</option>
+                          <option value="A Level or Equivalent">A Level or Equiv.</option>
+                          <option value="HE Qualification">HE Qualification</option>
+                          <option value="Post Graduate Qualification">Post Graduate</option>
+                        </select>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="sim-result-col warm-inset-box">
+                    <div class="sim-result-top">
+                      <div>
+                        <p class="callout-label">Random Forest Risk Probability</p>
+                        <div class="sim-score-row">
+                          <span class="sim-score-num font-mono-tabular" id="simScoreNum">--</span>
+                          <span class="callout-label">out of 100%</span>
+                        </div>
+                      </div>
+                      <div class="sim-status-right">
+                        <span id="simTierBadge" class="tier-label tier-watch">Watchlist</span>
+                        <button type="button" class="link-reset" onclick="applySimulatorPreset('watchlist')">
+                          &#8634; Reset
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="progress-track-md">
+                      <div id="simProgressBar" class="progress-fill-md bg-amber" style="width: 50%"></div>
+                    </div>
+
+                    <div class="factor-bars-section">
+                      <p class="factor-title">Live Score Contribution by Signal (Risk Points Added)</p>
+                      <div id="simFactorBars" class="factor-bars-grid">
+                        <!-- Rendered dynamically -->
+                      </div>
+                    </div>
+
+                    <div class="sim-advice-grid">
+                      <div>
+                        <p class="callout-label">Primary Risk Driver</p>
+                        <p class="advice-primary" id="simPrimaryDriver">Calculating signal...</p>
+                      </div>
+                      <div>
+                        <p class="callout-label">Suggested Faculty Action</p>
+                        <p class="advice-text" id="simRecommendedAction">Querying model...</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== SLIDE 03: COHORT TRIAGE & ML LOOKUP ==================== -->
+          <div class="slide-panel" id="slide-2" data-slide="2">
+            <section aria-labelledby="slide-3-heading" class="slide-stack">
+              <div class="surface-card-lg">
+                <div class="cohort-banner-grid">
+                  <div class="col-span-6 stack-sm">
+                    <p class="eyebrow">Slide 03 of 06 <span aria-hidden="true">&middot;</span> Live Faculty Cohort Triage</p>
+                    <h2 id="slide-3-heading" class="section-h2 font-display">
+                      Prioritize student outreach across large lecture cohorts
+                    </h2>
+                    <p class="body-muted">
+                      Even across 32,000+ student course enrollments, advisors can filter cohorts by ML
+                      support priority, inspect individual students against module benchmarks, assess new
+                      students, and log mentoring notes.
+                    </p>
+                  </div>
+                  <div class="col-span-6">
+                    <figure class="slide-frame-figure aspect-16-9">
+                      <img
+                        src="assets/images/slide_lecture_hall_wide_1795674793856.jpg"
+                        alt="Elevated wide view of a bright sunlit university lecture hall with professor presenting charts"
+                        class="slide-frame-img"
+                      />
+                      <figcaption class="slide-frame-caption">
+                        Tracking engagement across large lecture cohorts ensures quiet students are never overlooked.
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <!-- Cohort Toolbar -->
+                <div class="cohort-toolbar">
+                  <div class="pill-switcher" id="cohortTierPills">
+                    <button type="button" class="pill-btn active" data-tier="All" onclick="setCohortTier('All')">All</button>
+                    <button type="button" class="pill-btn" data-tier="High Priority" onclick="setCohortTier('High Priority')">High Priority</button>
+                    <button type="button" class="pill-btn" data-tier="Watchlist" onclick="setCohortTier('Watchlist')">Watchlist</button>
+                    <button type="button" class="pill-btn" data-tier="On Track" onclick="setCohortTier('On Track')">On Track</button>
+                  </div>
+
+                  <div class="toolbar-controls">
+                    <div class="search-input-wrap">
+                      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input
+                        type="search"
+                        id="cohortSearchInput"
+                        placeholder="Search student ID or name..."
+                        aria-label="Search student or ID"
+                        oninput="onCohortSearch()"
+                      />
+                    </div>
+
+                    <select id="cohortModuleFilter" class="select-warm" onchange="onCohortFilterChange()" aria-label="Filter by module">
+                      <option value="All">All Modules</option>
+                    </select>
+
+                    <button type="button" class="btn-primary btn-sm-pad" onclick="openAssessModal()">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                      Assess Student
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Main Split: Left Table + Right Detail Panel -->
+                <div class="cohort-split-grid">
+                  <div class="cohort-table-col">
+                    <div class="table-border-wrap">
+                      <table class="warm-table">
+                        <thead>
+                          <tr>
+                            <th>Student</th>
+                            <th>Module</th>
+                            <th class="text-right">Clicks / Days</th>
+                            <th class="text-right">Risk Score</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="cohortTableBody">
+                          <tr><td colspan="5" class="empty-cell">Loading student cohort...</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="cohort-pagination">
+                      <span class="page-meta font-mono-tabular" id="cohortPageInfo">Showing 0 of 0</span>
+                      <div class="mini-btn-group">
+                        <button type="button" id="cohortPrevBtn" class="btn-outline-xs" onclick="changeCohortPage(-1)">Prev</button>
+                        <span class="page-pill font-mono-tabular" id="cohortPageBadge">1 / 1</span>
+                        <button type="button" id="cohortNextBtn" class="btn-outline-xs" onclick="changeCohortPage(1)">Next</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right Detail & Prediction Inspector -->
+                  <div class="cohort-detail-col warm-inset-box" id="studentDetailPanel">
+                    <p class="body-muted">Select any student row to run ML risk inspection.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== SLIDE 04: MENTORSHIP PLAYBOOK ==================== -->
+          <div class="slide-panel" id="slide-3" data-slide="3">
+            <section aria-labelledby="slide-4-heading" class="slide-stack">
+              <div class="surface-card-lg grid-12-asym">
+                <div class="col-span-5 flex-col-between gap-6">
+                  <div class="stack-sm">
+                    <p class="eyebrow">Slide 04 of 06 <span aria-hidden="true">&middot;</span> Faculty Mentorship Playbook</p>
+                    <h2 id="slide-4-heading" class="section-h2 font-display">
+                      From early alert to supportive study recovery
+                    </h2>
+                    <p class="body-muted">
+                      Detection only works when paired with human mentorship. Explore each step of the
+                      faculty playbook, customize outreach templates, and manage logged advisor interventions.
+                    </p>
+                  </div>
+
+                  <figure class="slide-frame-figure aspect-4-3">
+                    <img
+                      src="assets/images/slide_workshop_whiteboard_1795674158710.jpg"
+                      alt="Teacher guiding a small group of students by a sunlit glass whiteboard in a bright classroom"
+                      class="slide-frame-img"
+                    />
+                    <figcaption class="slide-frame-caption">
+                      Small-group whiteboard workshops turn tricky midterm concepts into collaborative milestones.
+                    </figcaption>
+                  </figure>
+
+                  <div id="mentorshipChartContainer">
+                    <!-- Grouped bar chart: Weekly Early Flags vs Resolved Cases -->
+                  </div>
+                </div>
+
+                <div class="col-span-7 flex-col-between gap-6">
+                  <div class="playbook-steps-grid" id="playbookStepsGrid">
+                    <!-- 4 interactive steps -->
+                  </div>
+
+                  <div class="warm-inset-box stack-md" id="playbookStageDetail">
+                    <!-- Active stage details + editable outreach script -->
+                  </div>
+
+                  <div class="mentorship-kpis-row">
+                    <div>
+                      <p class="callout-label">Median Response Time</p>
+                      <p class="kpi-num-lg font-mono-tabular">18 hrs</p>
+                    </div>
+                    <div>
+                      <p class="callout-label">Active Advising Plans</p>
+                      <p class="kpi-num-lg callout-emerald font-mono-tabular" id="mentorshipActiveCount">0</p>
+                    </div>
+                    <div>
+                      <p class="callout-label">Resolved Interventions</p>
+                      <p class="kpi-num-lg callout-emerald font-mono-tabular" id="mentorshipResolvedCount">0</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Advisor Interventions Log Table -->
+              <div class="surface-card-lg">
+                <div class="card-head-flex">
+                  <div>
+                    <h3 class="card-title-display font-display">Logged Faculty Check-Ins &amp; Support Actions</h3>
+                    <p class="card-sub">Live persistence synced with the cohort database</p>
+                  </div>
+                  <button type="button" class="btn-outline btn-sm-pad" onclick="selectSlide(2)">
+                    + Log Check-In in Risk Cohort
+                  </button>
+                </div>
+                <div class="table-border-wrap">
+                  <table class="warm-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Student ID</th>
+                        <th>Advisor</th>
+                        <th>Support Action</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                        <th>Manage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="interventionsTableBody">
+                      <tr><td colspan="7" class="empty-cell">Loading advisor interventions...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== SLIDE 05: OUTCOMES & ANALYTICS ==================== -->
+          <div class="slide-panel" id="slide-4" data-slide="4">
+            <section aria-labelledby="slide-5-heading" class="slide-stack">
+              <div class="surface-card-lg grid-12-asym">
+                <div class="col-span-7 flex-col-between gap-6">
+                  <div class="outcomes-header">
+                    <div class="stack-xs">
+                      <p class="eyebrow">Slide 05 of 06 <span aria-hidden="true">&middot;</span> Measured Module Outcomes</p>
+                      <h2 id="slide-5-heading" class="section-h2 font-display">
+                        Early VLE engagement lifts retention across all 7 modules
+                      </h2>
+                      <p class="body-muted">
+                        Cohort analytics confirm that students maintaining 13+ early active days pass at over
+                        double the rate of disengaged peers across every academic module.
+                      </p>
+                    </div>
+
+                    <div class="pill-switcher">
+                      <button type="button" class="pill-btn active" id="outcomesTabCurve" onclick="switchOutcomesView('retention')">
+                        Engagement Curve
+                      </button>
+                      <button type="button" class="pill-btn" id="outcomesTabModules" onclick="switchOutcomesView('modules')">
+                        By Module
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="warm-inset-box" id="outcomesChartBox">
+                    <!-- Dynamic SVG Line Chart or Module Comparison Bars -->
+                  </div>
+
+                  <div class="table-border-wrap">
+                    <table class="warm-table">
+                      <thead>
+                        <tr>
+                          <th>Module</th>
+                          <th class="text-right">Students</th>
+                          <th class="text-right">Avg Clicks</th>
+                          <th class="text-right">Avg Days</th>
+                          <th class="text-right">At Risk</th>
+                          <th class="text-right">Retention %</th>
+                        </tr>
+                      </thead>
+                      <tbody id="outcomesModuleTableBody">
+                        <tr><td colspan="6" class="empty-cell">Loading module analytics...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="col-span-5 flex-col-between gap-5">
+                  <figure class="slide-frame-figure aspect-4-3 flex-grow-img">
+                    <img
+                      src="assets/images/slide_engineering_lab_mentor_1795674794859.jpg"
+                      alt="Professor and two students inspecting lab equipment and notes together in a sunlit engineering lab"
+                      class="slide-frame-img"
+                    />
+                    <figcaption class="slide-frame-caption">
+                      Hands-on lab check-ins cut first-year engineering course withdrawals by 38%.
+                    </figcaption>
+                  </figure>
+
+                  <blockquote class="warm-quote-box">
+                    “Low VLE engagement in Week 3 used to go unnoticed until the first practical exam. Now our
+                    instructors pair students with lab mentors the same week.”
+                    <footer>Dr. David Chen <span aria-hidden="true">&middot;</span> First-Year Engineering Advisor</footer>
+                  </blockquote>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== SLIDE 06: ROLLOUT & EXPORT ==================== -->
+          <div class="slide-panel" id="slide-5" data-slide="5">
+            <section aria-labelledby="slide-6-heading" class="slide-stack">
+              <div class="surface-card-lg grid-12-equal">
+                <div class="col-span-6 flex-col-between gap-6">
+                  <div class="stack-sm">
+                    <p class="eyebrow">Slide 06 of 06 <span aria-hidden="true">&middot;</span> Campus Success &amp; Rollout</p>
+                    <h2 id="slide-6-heading" class="section-h2 font-display">
+                      Helping every cohort cross the finish line together
+                    </h2>
+                    <p class="body-muted">
+                      Download the live cohort CSV report scored by the Random Forest model for your
+                      next department advising sync, or request a customized pilot walkthrough.
+                    </p>
+                  </div>
+
+                  <figure class="slide-frame-figure aspect-16-10">
+                    <img
+                      src="assets/images/attractive_graduation_celebration_1795675327402.jpg"
+                      alt="Smiling college students walking with their proud professor in a blooming spring campus quad"
+                      class="slide-frame-img"
+                    />
+                    <figcaption class="slide-frame-caption">
+                      Spring term showcase: confident students celebrating course completion alongside faculty mentors.
+                    </figcaption>
+                  </figure>
+
+                  <div class="warm-inset-box stack-md">
+                    <div class="rollout-tier-counts">
+                      <div>
+                        <p class="callout-label">High Priority</p>
+                        <p class="tier-count-val text-orange font-mono-tabular" id="rolloutHighCount">--</p>
+                      </div>
+                      <div>
+                        <p class="callout-label">Watchlist</p>
+                        <p class="tier-count-val text-amber font-mono-tabular" id="rolloutWatchCount">--</p>
+                      </div>
+                      <div>
+                        <p class="callout-label">On Track</p>
+                        <p class="tier-count-val text-emerald font-mono-tabular" id="rolloutOkCount">--</p>
+                      </div>
+                    </div>
+
+                    <div class="rollout-export-row">
+                      <div>
+                        <p class="export-title">Export Current Cohort Summary</p>
+                        <p class="callout-desc" id="rolloutExportSubtitle">
+                          Top 500 prioritized records, ML risk scores, and primary signals (CSV)
+                        </p>
+                      </div>
+                      <button type="button" class="btn-outline btn-sm-pad" onclick="exportCohortCsv()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        Download CSV
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-6 warm-inset-box-lg flex-col-between gap-6">
+                  <div id="walkthroughFormContainer">
+                    <form id="walkthroughForm" onsubmit="submitWalkthrough(event)" class="stack-md" novalidate>
+                      <div>
+                        <h3 class="card-title-display font-display">Request a Department Walkthrough</h3>
+                        <p class="card-sub">
+                          Share your department details to receive a sample roster import template and
+                          advisor setup guide.
+                        </p>
+                      </div>
+
+                      <label class="field-label">
+                        Faculty or Advisor Name
+                        <input type="text" id="wtFacultyName" placeholder="e.g., Dr. Lakshmi Narayana" class="field-input" required />
+                      </label>
+
+                      <label class="field-label">
+                        Institutional Email
+                        <input type="email" id="wtEmail" placeholder="advisor@university.edu" class="field-input" required />
+                      </label>
+
+                      <label class="field-label">
+                        Primary Department
+                        <select id="wtDepartment" class="field-input">
+                          <option value="Computer Science">Computer Science</option>
+                          <option value="Mechanical Eng.">Mechanical Engineering</option>
+                          <option value="Business Admin">Business Administration</option>
+                          <option value="Life Sciences">Life Sciences</option>
+                          <option value="Student Counseling Center">Student Counseling Center</option>
+                        </select>
+                      </label>
+
+                      <p id="wtErrorMsg" class="error-text" style="display: none;"></p>
+
+                      <div class="form-footer-split">
+                        <button type="submit" id="wtSubmitBtn" class="btn-primary btn-md-pad">
+                          Request Onboarding Kit
+                        </button>
+                        <button type="button" class="link-muted" onclick="selectSlide(0)">
+                          Back to Slide 01
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="rollout-roadmap">
+                    <div>
+                      <p class="roadmap-wk font-mono-tabular">Week 1</p>
+                      <p class="roadmap-title">Roster Sync</p>
+                      <p class="roadmap-desc">Import attendance &amp; LMS feeds</p>
+                    </div>
+                    <div>
+                      <p class="roadmap-wk font-mono-tabular">Week 2</p>
+                      <p class="roadmap-title">Advisor Setup</p>
+                      <p class="roadmap-desc">Assign department cohorts</p>
+                    </div>
+                    <div>
+                      <p class="roadmap-wk font-mono-tabular">Week 3+</p>
+                      <p class="roadmap-title">Early Outreach</p>
+                      <p class="roadmap-desc">Track check-ins &amp; retention</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- BOTTOM HORIZONTAL SLIDE CONTROLS -->
+        <div class="bottom-slide-bar">
+          <button type="button" id="botPrevBtn" class="btn-outline btn-md-pad" onclick="prevSlide()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Previous Slide
+          </button>
+
+          <div class="bottom-chapter-info">
+            <p class="chapter-title" id="bottomChapterTitle">01. Campus Early Warning Overview</p>
+            <p class="chapter-sub" id="bottomChapterSubtitle">Cohort distribution, live risk breakdown, and early-warning visibility</p>
+          </div>
+
+          <button type="button" id="botNextBtn" class="btn-primary btn-md-pad" onclick="nextSlide()">
+            Next Slide
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-brand">Student Academic Support &amp; Early Risk Detection</p>
+          <div class="footer-links" id="footerSlideLinks">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ASSESS / ADD STUDENT MODAL -->
+    <div id="assessModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="assessModalTitle" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-top">
+          <h3 id="assessModalTitle" class="font-display">Assess &amp; Add Student to Cohort</h3>
+          <button type="button" class="modal-close-btn" onclick="closeAssessModal()" aria-label="Close modal">
+            &#10005;
+          </button>
+        </div>
+
+        <!-- Modal Tabs: New Assessment vs Lookup Existing ID -->
+        <div class="modal-mode-tabs">
+          <button type="button" class="pill-btn active" id="modalTabNewBtn" onclick="switchModalMode('new')">Add New Assessment</button>
+          <button type="button" class="pill-btn" id="modalTabLookupBtn" onclick="switchModalMode('lookup')">Lookup Student ID</button>
+        </div>
+
+        <form id="assessNewForm" onsubmit="submitNewStudent(event)" class="stack-md">
+          <div class="modal-grid-2">
+            <label class="field-label">
+              Student Full Name
+              <input type="text" id="newStuName" required placeholder="e.g., Rohan Deshmukh" class="field-input" />
+            </label>
+            <label class="field-label">
+              Course Module
+              <select id="newStuModule" class="field-input">
+                <option value="AAA">AAA</option>
+                <option value="BBB">BBB</option>
+                <option value="CCC">CCC</option>
+                <option value="DDD">DDD</option>
+                <option value="EEE">EEE</option>
+                <option value="FFF">FFF</option>
+                <option value="GGG">GGG</option>
+              </select>
+            </label>
+            <label class="field-label">
+              Education Level
+              <select id="newStuEdu" class="field-input">
+                <option value="Lower Than A Level">Lower Than A Level</option>
+                <option value="A Level or Equivalent" selected>A Level or Equivalent</option>
+                <option value="HE Qualification">HE Qualification</option>
+                <option value="Post Graduate Qualification">Post Graduate</option>
+              </select>
+            </label>
+            <label class="field-label">
+              Studied Credits
+              <input type="number" id="newStuCredits" min="30" max="300" step="30" value="60" class="field-input font-mono-tabular" />
+            </label>
+          </div>
+
+          <div class="modal-metrics-box">
+            <label class="field-label">
+              Early Active Days
+              <input type="number" id="newStuDays" min="0" max="60" value="10" class="field-input font-mono-tabular" />
+            </label>
+            <label class="field-label">
+              Early VLE Clicks
+              <input type="number" id="newStuClicks" min="0" max="3000" value="140" class="field-input font-mono-tabular" />
+            </label>
+            <label class="field-label">
+              Resources Accessed
+              <input type="number" id="newStuResources" min="0" max="300" value="16" class="field-input font-mono-tabular" />
+            </label>
+            <label class="field-label">
+              Prev Attempts
+              <input type="number" id="newStuAttempts" min="0" max="6" value="0" class="field-input font-mono-tabular" />
+            </label>
+          </div>
+
+          <div class="modal-actions-end">
+            <button type="button" class="btn-outline btn-sm-pad" onclick="closeAssessModal()">Cancel</button>
+            <button type="submit" class="btn-primary btn-sm-pad">Calculate ML Risk &amp; Add Student</button>
+          </div>
+        </form>
+
+        <form id="assessLookupForm" onsubmit="submitLookupStudent(event)" class="stack-md" style="display: none;">
+          <p class="card-sub">Enter an existing student ID from the OULAD cohort (e.g., 11391, 28400, 30268) to pull their Random Forest prediction.</p>
+          <div class="modal-grid-2">
+            <label class="field-label">
+              Student ID *
+              <input type="text" id="lookupStuId" required placeholder="e.g., 11391" class="field-input font-mono-tabular" />
+            </label>
+            <label class="field-label">
+              Module Code (Optional)
+              <input type="text" id="lookupStuMod" placeholder="e.g., AAA" class="field-input" />
+            </label>
+          </div>
+          <p id="lookupErrorMsg" class="error-text" style="display: none;"></p>
+          <div class="modal-actions-end">
+            <button type="button" class="btn-outline btn-sm-pad" onclick="closeAssessModal()">Cancel</button>
+            <button type="submit" class="btn-primary btn-sm-pad">Inspect Student Risk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

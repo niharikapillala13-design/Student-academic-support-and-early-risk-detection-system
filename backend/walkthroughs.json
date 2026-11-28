@@ -1,0 +1,65 @@
+[
+  {
+    "id": "REQ-1795842624245",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-28T10:40:24.245167"
+  },
+  {
+    "id": "REQ-1795840572623",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-28T10:06:12.623746"
+  },
+  {
+    "id": "REQ-1795839874901",
+    "facultyName": "Dr.Lakshmi Narayana",
+    "email": "advisor@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-28T09:54:34.901560"
+  },
+  {
+    "id": "REQ-1795837728286",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-28T09:18:48.286206"
+  },
+  {
+    "id": "REQ-1795791419027",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-27T20:26:59.027965"
+  },
+  {
+    "id": "REQ-1795790504772",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-27T20:11:44.772577"
+  },
+  {
+    "id": "REQ-1795790151790",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-27T20:05:51.790846"
+  },
+  {
+    "id": "REQ-1795788255881",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-27T19:34:15.881093"
+  },
+  {
+    "id": "REQ-1795763689527",
+    "facultyName": "Dr. Test Faculty",
+    "email": "test.faculty@university.edu",
+    "department": "Computer Science",
+    "createdAt": "2026-11-27T12:44:49.527972"
+  }
+]

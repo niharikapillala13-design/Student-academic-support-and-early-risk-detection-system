@@ -1,0 +1,8 @@
+{
+  "name": "BrightPath Campus — Student Risk Detection",
+  "description": "A light, airy 6-slide student risk detection and teacher mentorship showcase with live academic risk scoring, cohort triage, and intervention planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
