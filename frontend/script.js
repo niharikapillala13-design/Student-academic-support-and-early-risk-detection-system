@@ -2,10 +2,14 @@
 // BRIGHTPATH CAMPUS UI — STUDENT ACADEMIC SUPPORT & EARLY RISK DETECTION
 // =====================================================================
 
+const IS_LOCAL_HOST =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
+
 let API_BASE =
   window.location.origin &&
   window.location.origin.startsWith('http') &&
-  window.location.port === '5000'
+  (!IS_LOCAL_HOST || window.location.port === '5000' || window.location.port === '')
     ? window.location.origin
     : `http://${window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1'}:5000`;
 
@@ -32,10 +36,12 @@ const DEMO_FACULTY_ACCOUNTS = {
 
 async function apiFetch(path, options) {
   const candidates = [API_BASE];
-  const altBase = API_BASE.includes('127.0.0.1')
-    ? 'http://localhost:5000'
-    : 'http://127.0.0.1:5000';
-  if (!candidates.includes(altBase)) candidates.push(altBase);
+  if (IS_LOCAL_HOST || !window.location.origin.startsWith('http')) {
+    const altBase = API_BASE.includes('127.0.0.1')
+      ? 'http://localhost:5000'
+      : 'http://127.0.0.1:5000';
+    if (!candidates.includes(altBase)) candidates.push(altBase);
+  }
 
   let lastErr = null;
   for (const base of candidates) {

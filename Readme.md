@@ -135,10 +135,16 @@ The web interface is located in the `frontend/` folder:
 
 ```
 ├── backend/
+│   ├── __init__.py                         # Package marker for Gunicorn (`backend.app:app`)
 │   ├── app.py                              # Production Flask REST API server & static host
-│   ├── custom_students.json                # Newly assessed custom/transfer students
-│   ├── interventions.json                  # Saved advisor intervention check-in notes
-│   └── walkthroughs.json                   # Department onboarding walkthrough requests
+│   ├── db.py                               # Neon PostgreSQL + local JSON dual persistence layer
+│   ├── custom_students.json                # Seed/local custom student assessments
+│   ├── interventions.json                  # Seed/local advisor intervention check-in notes
+│   └── walkthroughs.json                   # Seed/local department onboarding requests
+├── render.yaml                             # Render Blueprint config
+├── requirements.txt                        # Python production dependencies
+├── Procfile                                # Gunicorn process command
+├── .env.example                            # Sample Neon DATABASE_URL config
 ├── cleaned_data/                           # Preprocessed OULAD CSV tables (<100 MB included)
 ├── frontend/
 │   ├── assets/images/                      # Campus mentorship slide imagery
@@ -190,6 +196,17 @@ python backend/app.py
 Then open `http://127.0.0.1:5000` in your browser (also works with VS Code Live Server on `http://127.0.0.1:5500/frontend/index.html` while `backend/app.py` runs on port `5000`).
 
 > **Note on Large Datasets:** Raw/combined OULAD clickstream CSVs exceeding GitHub's 100 MB file limit (`studentVle.csv`, `cleaned_data/student_vle_cleaned.csv`, `all_csv_combined.csv`) are excluded via `.gitignore`; `StudentCourseFeatures.csv` and all tables required to train and run the application are included.
+
+---
+
+## ☁️ Cloud Deployment (Render + Neon PostgreSQL)
+
+1. **Create a Neon Database**: Sign in to [Neon](https://console.neon.tech/), create a project, and copy the PostgreSQL connection string (`postgresql://...?sslmode=require`).
+2. **Deploy on Render via Blueprint**:
+   - Sign in to [Render](https://dashboard.render.com/), click **New + -> Blueprint** (or **Web Service**), and select this GitHub repository.
+   - Render detects `render.yaml` (`pip install -r requirements.txt && python train_model.py` + `gunicorn backend.app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120`).
+   - Paste your Neon connection string into the `DATABASE_URL` environment variable.
+3. **Automatic Schema & Seeding**: On first startup, `backend/db.py` creates `advisor_interventions`, `custom_assessments`, and `walkthrough_requests` in Neon and seeds initial sample records automatically. Verify live health at `https://<your-service>.onrender.com/api/health` (`"database": "neon-postgresql"`).
 
 ---
 

@@ -6,11 +6,15 @@ from flask_cors import CORS
 import joblib
 import pandas as pd
 import numpy as np
-import json
 import os
 import io
 import csv
 from datetime import datetime
+
+try:
+    from backend import db
+except ImportError:
+    import db
 
 # =====================================================================
 # 1. PATHS & INITIALIZATION
@@ -19,9 +23,6 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 MODEL_PATH = os.path.join(BASE_DIR, "student_risk_model.pkl")
 DATA_PATH = os.path.join(BASE_DIR, "StudentCourseFeatures.csv")
-INTERVENTIONS_FILE = os.path.join(BASE_DIR, "backend", "interventions.json")
-WALKTHROUGHS_FILE = os.path.join(BASE_DIR, "backend", "walkthroughs.json")
-CUSTOM_STUDENTS_FILE = os.path.join(BASE_DIR, "backend", "custom_students.json")
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 CORS(app)
@@ -148,32 +149,17 @@ def assign_signals(df: pd.DataFrame) -> list:
 student_data["primary_signal"] = assign_signals(student_data)
 print("Cohort risk tiers ready:", student_data["risk_tier"].value_counts().to_dict())
 
-# =====================================================================
-# JSON PERSISTENCE HELPERS
-# =====================================================================
-def load_json_list(filepath: str) -> list:
-    if os.path.exists(filepath):
-        try:
-            with open(filepath, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                return data if isinstance(data, list) else []
-        except Exception:
-            return []
-    return []
+DB_BACKEND = db.init_db()
+print(f"Persistence layer ready: {DB_BACKEND}")
 
-def save_json_list(filepath: str, data: list) -> None:
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
+# =====================================================================
+# PERSISTENCE HELPERS (NEON POSTGRESQL OR LOCAL JSON FALLBACK)
+# =====================================================================
 def load_interventions() -> list:
-    return load_json_list(INTERVENTIONS_FILE)
-
-def save_interventions(data: list) -> None:
-    save_json_list(INTERVENTIONS_FILE, data)
+    return db.list_interventions()
 
 def get_combined_cohort() -> pd.DataFrame:
-    custom = load_json_list(CUSTOM_STUDENTS_FILE)
+    custom = db.list_custom_students()
     if not custom:
         return student_data
     custom_df = pd.DataFrame(custom)
@@ -237,6 +223,7 @@ def health():
         "status": "online",
         "service": "Student Academic Support & Early Risk Detection API",
         "version": "2.1.0",
+        "database": db.get_backend_mode(),
         "records_loaded": int(len(student_data)),
         "model_loaded": True
     })
@@ -363,7 +350,7 @@ def students_endpoint():
             prob = float(model.predict_proba(X_new)[0][risk_idx_global] * 100.0)
             pred = int(model.predict(X_new)[0])
             tier = determine_tier(prob)
-            new_id = str(int(900000 + (datetime.now().timestamp() % 90000)))
+            new_id = str(int(900000 + ((datetime.now().timestamp() * 100) % 90000)))
 
             record = {
                 **feature_row,
@@ -380,9 +367,7 @@ def students_endpoint():
                 "is_custom": True,
             }
 
-            custom_list = load_json_list(CUSTOM_STUDENTS_FILE)
-            custom_list.insert(0, record)
-            save_json_list(CUSTOM_STUDENTS_FILE, custom_list)
+            db.create_custom_student(record)
 
             return jsonify({"student": build_student_payload(record)}), 201
         except Exception as error:
@@ -700,7 +685,6 @@ def interventions_endpoint():
             if not student_id or not notes:
                 return jsonify({"error": "Student ID and Intervention Notes are required."}), 400
 
-            interventions = load_interventions()
             new_item = {
                 "id": f"intv-{int(datetime.now().timestamp() * 1000)}",
                 "student_id": student_id,
@@ -710,14 +694,11 @@ def interventions_endpoint():
                 "date": datetime.now().strftime("%b %d, %Y"),
                 "status": "Active"
             }
-            interventions.insert(0, new_item)
-            save_interventions(interventions)
+            db.create_intervention(new_item)
             return jsonify({"success": True, "intervention": new_item}), 201
         else:
             student_id = request.args.get("student_id", "").strip()
-            interventions = load_interventions()
-            if student_id:
-                interventions = [i for i in interventions if str(i.get("student_id")) == student_id]
+            interventions = db.list_interventions(student_id)
             return jsonify({"interventions": interventions})
     except Exception as error:
         return jsonify({"error": str(error)}), 400
@@ -725,18 +706,11 @@ def interventions_endpoint():
 @app.route("/api/interventions/<intervention_id>/resolve", methods=["POST"])
 def resolve_intervention(intervention_id):
     try:
-        interventions = load_interventions()
-        found = False
-        for item in interventions:
-            if item.get("id") == intervention_id:
-                item["status"] = "Resolved"
-                item["resolved_at"] = datetime.now().strftime("%b %d, %Y")
-                found = True
-                break
+        resolved_at = datetime.now().strftime("%b %d, %Y")
+        found = db.resolve_intervention_record(intervention_id, resolved_at)
         if not found:
             return jsonify({"error": "Intervention record not found."}), 404
 
-        save_interventions(interventions)
         return jsonify({"success": True})
     except Exception as error:
         return jsonify({"error": str(error)}), 400
@@ -755,7 +729,6 @@ def walkthrough_endpoint():
             if "@" not in email or "." not in email:
                 return jsonify({"error": "Please enter a valid institutional email address."}), 400
 
-            items = load_json_list(WALKTHROUGHS_FILE)
             entry = {
                 "id": f"REQ-{int(datetime.now().timestamp() * 1000)}",
                 "facultyName": faculty_name,
@@ -763,11 +736,10 @@ def walkthrough_endpoint():
                 "department": department,
                 "createdAt": datetime.now().isoformat()
             }
-            items.insert(0, entry)
-            save_json_list(WALKTHROUGHS_FILE, items)
+            db.create_walkthrough(entry)
             return jsonify({"request": entry}), 201
         else:
-            return jsonify({"requests": load_json_list(WALKTHROUGHS_FILE)})
+            return jsonify({"requests": db.list_walkthroughs()})
     except Exception as error:
         return jsonify({"error": str(error)}), 400
 
@@ -847,6 +819,6 @@ def static_proxy(path):
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
-        port=5000,
+        port=int(os.environ.get("PORT", 5000)),
         debug=False
     )

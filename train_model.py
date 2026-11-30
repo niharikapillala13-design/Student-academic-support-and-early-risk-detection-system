@@ -22,7 +22,7 @@ X = df.drop(columns=["final_result", "at_risk", "id_student"])
 
 # Numerical and categorical columns
 numerical_columns = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
-categorical_columns = X.select_dtypes(include=["object"]).columns.tolist()
+categorical_columns = X.select_dtypes(include=["object", "string"]).columns.tolist()
 
 print("Numerical features:", numerical_columns)
 print("Categorical features:", categorical_columns)
