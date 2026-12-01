@@ -222,12 +222,8 @@ def health():
     return jsonify({
         "status": "online",
         "service": "Student Academic Support & Early Risk Detection API",
-        "version": "2.1.0",
-        "database": db.get_backend_mode(),
-        "records_loaded": int(len(student_data)),
-        "model_loaded": True
-    })
-
+        "version": "2.1.0"
+    }), 200
 # =====================================================================
 # 3. DASHBOARD KPI METRICS & CHECK-IN QUEUE
 # =====================================================================
